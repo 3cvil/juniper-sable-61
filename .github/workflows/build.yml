@@ -105,6 +105,11 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN_AI: ${{ secrets.YT_REFRESH_TOKEN_AI }}
+          YT_REFRESH_TOKEN_MONEY: ${{ secrets.YT_REFRESH_TOKEN_MONEY }}
+          YT_REFRESH_TOKEN_FOOTBALL: ${{ secrets.YT_REFRESH_TOKEN_FOOTBALL }}
+          YT_REFRESH_TOKEN_TRANSFERS: ${{ secrets.YT_REFRESH_TOKEN_TRANSFERS }}
+          YT_REFRESH_TOKEN_POLICE: ${{ secrets.YT_REFRESH_TOKEN_POLICE }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
           BUFFER_KEY_AI: ${{ secrets.BUFFER_KEY_AI }}
