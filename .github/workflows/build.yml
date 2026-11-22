@@ -24,7 +24,7 @@ on:
         required: false
       channel:
         type: choice
-        options: [orbit24, ai, money, football]
+        options: [orbit24, ai, money, football, transfers, police]
         default: orbit24
       format:
         type: choice
@@ -100,6 +100,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           SRC_REPO: ${{ secrets.SRC_REPO }}
           SRC_TOKEN: ${{ secrets.SRC_TOKEN }}
           AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
