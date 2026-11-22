@@ -10,8 +10,10 @@ on:
     - cron: '43 6 * * *'
     - cron: '11 7 * * 0'
     - cron: '13 9 28-31 * *'
-    # Comment runs (ci/comment.sh): every schedule starting '37 ' is one. After the
-    # daily (12:00 UK), weekly (17:00) and monthly (18:00) posts, plus a late spare.
+    # Comment runs (ci/comment.sh): every schedule starting '37 ' is one. 10:37 and
+    # 15:37 send posts left waiting (Buffer needs a fresh link, 22 Nov 2026) before
+    # 12:00 and 17:00/18:00 UK; 12:37, 15:37, 17:37 Sunday and 18:37 add comments.
+    - cron: '37 10 * * *'
     - cron: '37 12 * * *'
     - cron: '37 15 * * *'
     - cron: '37 17 * * 0'
