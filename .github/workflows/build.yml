@@ -8,6 +8,13 @@ on:
     - cron: '17 5 * * *'
     # Backup: run.sh skips when today's release already exists.
     - cron: '43 6 * * *'
+    # Sister channels, a daily episode each, six minutes apart so their pushes
+    # do not clash (owner, 22 Nov 2026). The channel comes from the cron string.
+    - cron: '23 5 * * *'
+    - cron: '29 5 * * *'
+    - cron: '35 5 * * *'
+    - cron: '41 5 * * *'
+    - cron: '47 5 * * *'
     - cron: '11 7 * * 0'
     - cron: '13 9 28-31 * *'
     # Comment runs (ci/comment.sh): every schedule starting '37 ' is one. 10:37 and
@@ -50,7 +57,7 @@ permissions:
 
 # The backup waits for a run of the same episode still going, then skips it.
 concurrency:
-  group: ${{ (inputs.comment || startsWith(github.event.schedule || '', '37 ')) && 'comment' || '' }}${{ inputs.channel || 'orbit24' }}-${{ inputs.format || (github.event.schedule == '11 7 * * 0' && 'week') || (github.event.schedule == '13 9 28-31 * *' && 'month') || 'day' }}-${{ inputs.date }}${{ inputs.draft && '-draft' || '' }}
+  group: ${{ (inputs.comment || startsWith(github.event.schedule || '', '37 ')) && 'comment' || '' }}${{ inputs.channel || (github.event.schedule == '23 5 * * *' && 'ai') || (github.event.schedule == '29 5 * * *' && 'money') || (github.event.schedule == '35 5 * * *' && 'football') || (github.event.schedule == '41 5 * * *' && 'transfers') || (github.event.schedule == '47 5 * * *' && 'police') || 'orbit24' }}-${{ inputs.format || (github.event.schedule == '11 7 * * 0' && 'week') || (github.event.schedule == '13 9 28-31 * *' && 'month') || 'day' }}-${{ inputs.date }}${{ inputs.draft && '-draft' || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -87,7 +94,7 @@ jobs:
       - run: bash ci/run.sh
         env:
           IN_DATE: ${{ inputs.date }}
-          IN_CHANNEL: ${{ inputs.channel }}
+          IN_CHANNEL: ${{ inputs.channel || (github.event.schedule == '23 5 * * *' && 'ai') || (github.event.schedule == '29 5 * * *' && 'money') || (github.event.schedule == '35 5 * * *' && 'football') || (github.event.schedule == '41 5 * * *' && 'transfers') || (github.event.schedule == '47 5 * * *' && 'police') || '' }}
           CHANNELS_LIVE: ${{ vars.CHANNELS_LIVE }}
           IN_FORMAT: ${{ inputs.format || (github.event.schedule == '11 7 * * 0' && 'week') || (github.event.schedule == '13 9 28-31 * *' && 'month') || 'day' }}
           IN_BUFFER_AT: ${{ inputs.buffer_at }}
@@ -100,6 +107,11 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          BUFFER_KEY_AI: ${{ secrets.BUFFER_KEY_AI }}
+          BUFFER_KEY_MONEY: ${{ secrets.BUFFER_KEY_MONEY }}
+          BUFFER_KEY_FOOTBALL: ${{ secrets.BUFFER_KEY_FOOTBALL }}
+          BUFFER_KEY_TRANSFERS: ${{ secrets.BUFFER_KEY_TRANSFERS }}
+          BUFFER_KEY_POLICE: ${{ secrets.BUFFER_KEY_POLICE }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           SRC_REPO: ${{ secrets.SRC_REPO }}
           SRC_TOKEN: ${{ secrets.SRC_TOKEN }}
