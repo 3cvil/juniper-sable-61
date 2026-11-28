@@ -1,0 +1,83 @@
+name: manual
+
+# Manual-only copy of build.yml (owner, 28 Nov 2026: "use the github server if u can to
+# speed it up", while every schedule stays paused). No crons. It can never post or
+# improve code: the channel list is "none", and no Buffer, Instagram or YouTube keys are
+# passed. Started by hand with gh workflow run manual.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        required: false
+      channel:
+        type: choice
+        options: [orbit24, ai, money, football, transfers, police]
+        default: orbit24
+      format:
+        type: choice
+        options: [day, week, month, why]
+        default: day
+      draft:
+        type: boolean
+        default: false
+      fresh:
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manual-${{ inputs.channel }}-${{ inputs.format }}-${{ inputs.date }}${{ inputs.draft && '-draft' || '' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    env:
+      COMMENT_RUN: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.SRC_REPO }}
+          token: ${{ secrets.SRC_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        if: env.COMMENT_RUN != 'true'
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: denoland/setup-deno@v2
+        if: env.COMMENT_RUN != 'true'
+        with:
+          deno-version: v2.x
+      - uses: actions/cache@v4
+        if: env.COMMENT_RUN != 'true'
+        with:
+          path: |
+            .models
+            ~/.cache/huggingface
+          key: m-v1
+      - run: bash ci/run.sh
+        env:
+          IN_DATE: ${{ inputs.date }}
+          IN_CHANNEL: ${{ inputs.channel }}
+          CHANNELS_LIVE: none
+          IN_FORMAT: ${{ inputs.format }}
+          IN_DRAFT: ${{ inputs.draft }}
+          IN_FRESH: ${{ inputs.fresh }}
+          IN_COMMENT: 'false'
+          IN_POLISH: 'false'
+          IN_IMPROVE: 'false'
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SRC_REPO: ${{ secrets.SRC_REPO }}
+          SRC_TOKEN: ${{ secrets.SRC_TOKEN }}
+          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
+          DATA_KEY: ${{ secrets.DATA_KEY }}
+          PING_TOPIC: ${{ secrets.PING_TOPIC }}
+          COOKIES: ${{ secrets.COOKIES }}
+          PROXY: ${{ secrets.PROXY }}
