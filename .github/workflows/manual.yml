@@ -23,12 +23,16 @@ on:
       fresh:
         type: boolean
         default: false
+      round:
+        description: critic-panel re-render number (gives the Release its own tag, e.g. 2026-11-28-r2)
+        required: false
+        default: ''
 
 permissions:
   contents: write
 
 concurrency:
-  group: manual-${{ inputs.channel }}-${{ inputs.format }}-${{ inputs.date }}${{ inputs.draft && '-draft' || '' }}
+  group: manual-${{ inputs.channel }}-${{ inputs.format }}-${{ inputs.date }}${{ inputs.draft && '-draft' || '' }}${{ inputs.round }}
   cancel-in-progress: false
 
 jobs:
@@ -70,6 +74,7 @@ jobs:
           IN_FORMAT: ${{ inputs.format }}
           IN_DRAFT: ${{ inputs.draft }}
           IN_FRESH: ${{ inputs.fresh }}
+          IN_ROUND: ${{ inputs.round }}
           IN_COMMENT: 'false'
           IN_POLISH: 'false'
           IN_IMPROVE: 'false'
