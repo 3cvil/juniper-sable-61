@@ -27,6 +27,10 @@ on:
         description: critic-panel re-render number (gives the Release its own tag, e.g. 2026-11-28-r2)
         required: false
         default: ''
+      panel_from:
+        description: critic-panel run (docs/critic-panel.md) on this Release's video, e.g. ai-2026-11-26-r2; needs round
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -75,6 +79,7 @@ jobs:
           IN_DRAFT: ${{ inputs.draft }}
           IN_FRESH: ${{ inputs.fresh }}
           IN_ROUND: ${{ inputs.round }}
+          IN_PANEL_FROM: ${{ inputs.panel_from }}
           IN_COMMENT: 'false'
           IN_POLISH: 'false'
           IN_IMPROVE: 'false'
