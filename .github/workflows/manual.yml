@@ -11,7 +11,7 @@ on:
         required: false
       channel:
         type: choice
-        options: [orbit24, ai, money, football, transfers, police]
+        options: [orbit24, ai, money, football, transfers, police, past]
         default: orbit24
       format:
         type: choice
