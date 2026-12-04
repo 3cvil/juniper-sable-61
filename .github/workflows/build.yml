@@ -129,6 +129,9 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           SRC_REPO: ${{ secrets.SRC_REPO }}
           SRC_TOKEN: ${{ secrets.SRC_TOKEN }}
+          # This repo's own token: publish-buffer.mjs puts the videos on its public
+          # "media" Release for Buffer to fetch (SRC_TOKEN cannot write here).
+          MEDIA_TOKEN: ${{ github.token }}
           AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
           DATA_KEY: ${{ secrets.DATA_KEY }}
           PING_TOPIC: ${{ secrets.PING_TOPIC }}
